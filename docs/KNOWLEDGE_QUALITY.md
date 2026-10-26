@@ -1,6 +1,6 @@
 # Knowledge Quality
 
-This document applies to retrospective-generated Knowledge and direct KCS mode in the v1.0 Initial Team Release.
+This document applies to retrospective-generated Knowledge and direct KCS mode in the **v1.0 Initial Team Release**.
 
 The goal is:
 
@@ -14,29 +14,69 @@ The workflow can produce:
 - Runbook Draft
 - Known Issue / Release Note Draft
 
+**Direct KCS mode produces a KCS-family artifact only** (a new draft or an existing-KCS update proposal). The other Knowledge artifact types are selected by the retrospective Audit workflow.
+
 It does **not** automatically publish Knowledge.
+
+## How the tool decides what Knowledge to generate
+
+### Audit + Knowledge
+
+The retrospective Audit reviews the case's original Jira/Engineering and Salesforce evidence, current TACO context, and available related knowledge. It assesses knowledge worthiness and chooses the **primary Knowledge action**, with a separate secondary destination only when justified. Supported actions include CREATE KCS, UPDATE EXISTING KCS, Admin/Tech Guide, Runbook, Known Issue / Release Note, or no action.
+
+The **validated Audit decision controls the downstream destination**. For example, if the Audit selected CREATE KCS but subsequent drafting suggests UPDATE EXISTING KCS, the workflow flags a routing conflict for review rather than silently changing the validated Audit route. The Audit path can produce its explicitly selected primary and secondary artifacts; it does not inject an unrequested companion KCS.
+
+### Direct Generate KCS / KCS only
+
+Direct KCS **skips the retrospective review of Support-owned Jira fields and secondary Knowledge destination selection**. It still gathers or reuses a usable TACO investigation and relevant Jira/SFDC evidence, identifies the product, and asks Case Chat to prepare reusable KCS content.
+
+For its initial **Direct KCS Evidence Basis**, the script uses the first available technical conclusion in this order:
+
+1. `verified_conclusion`
+2. `result.rca`
+3. `final_report`
+4. `result.guidance`
+5. A generic placeholder if none of the above is available
+
+This is the initial *technical anchor*, not a deterministic topic-ranking algorithm. Case Chat is instructed to inspect the broader current investigation context, case/Engineering history, existing Salesforce Knowledge, and relevant maintained documentation. The resulting focus depends on the available evidence and model assessment.
+
+Direct mode initially requests **CREATE KCS**. After actual content comparison with a relevant existing Salesforce KCS, it may reconcile the result to **UPDATE EXISTING KCS** when the existing article meaningfully covers the issue and can be expanded. The generated update proposal must identify a specific existing article by title and ID/link; title similarity alone is not sufficient. If candidate content cannot be inspected, the tool should not invent an update target; the prompt instead directs it to produce a new draft with an explicit coverage-validation REVIEW.
+
+Where substantial overlap exists, **UPDATE is the default**. A reviewer may explicitly choose **Create New KCS Anyway** in direct mode. The new draft must retain the related existing KCS reference and undergo scope/duplication review before publication.
+
+### When one XSUP/SFDC discusses multiple issues
+
+**Current v1.0 behavior:** Direct KCS generates **one primary KCS-family artifact per selected XSUP/SFDC job**, not automatically one KCS for every independently discussed issue. The script does not include a dedicated step to enumerate all separate issues, rank them, or let the reviewer select among multiple topics before generation.
+
+The TACO conclusion and source evidence guide the model's chosen focus. If a case contains unrelated issues, the generated article may focus on one issue or combine related findings; **the tool does not guarantee that it will select the issue the reviewer intended or cover every issue**. Review the article's title, Symptoms/Task, Applies To, technical conclusion, and source support to ensure that it is coherent and corresponds to the desired topic. Do not treat unrelated symptoms as one confirmed cause merely because they occur in the same case.
+
+If the article's scope is wrong or mixed, **do not publish it as-is**. Use the existing reviewer/SME validation process, correct the scope, or regenerate and review the output as appropriate. Automated multi-issue discovery and per-topic selection are **future enhancements**, not v1.0 features.
 
 ## Quality workflow
 
 ```text
 Audit-selected Knowledge basis OR Direct KCS basis
-            ↓
-1. Generate enriched draft
-            ↓
+             ↓
+1. Generate enriched draft / proposal
+             ↓
 2. Independent Knowledge quality review
-            ↓
+             ↓
 3. Deterministic checks
-            ↓
+             ↓
 4. One evidence-bounded repair when appropriate
-            ↓
+             ↓
 5. Deterministic checks again
-            ↓
-READY / REVIEW / BLOCKER
-            ↓
+             ↓
+Final artifact readiness: READY / DRAFTABLE / NOT READY
+             ↓
+Claim-level REVIEW / REVIEW CURRENTNESS / BLOCKER, as applicable
+             ↓
 SME / Cortex Brain validation
-            ↓
+             ↓
 Human publication/editorial review
 ```
+
+**Readiness and review annotations are different concepts.** `READY`, `DRAFTABLE`, and `NOT READY` describe the draft's evidence/readiness assessment; `REVIEW`, `REVIEW CURRENTNESS`, and `BLOCKER` mark specific validation concerns. Neither a successful generation nor automated `READY` constitutes approval to publish.
 
 ## Evidence discipline
 
@@ -65,12 +105,14 @@ The workflow evaluates:
 3. What existing material already covers.
 4. The remaining reusable gap.
 5. Whether the gap can be merged into the existing article.
-6. Whether another destination is better.
+6. Whether another destination is better (in the retrospective Audit workflow).
 
 When an identified Salesforce KCS has meaningful coverage:
 
 - **UPDATE is the default when the missing content can be absorbed cleanly.**
 - **CREATE requires an explicit DISTINCT-scope justification** showing that merging would materially confuse or over-broaden the existing article.
+
+Direct KCS may return an update proposal instead of the initially requested new draft; the Audit-led route is not silently changed after Audit validation. Direct KCS also supports the explicit, reviewer-selected separate-new-KCS override described above.
 
 Related product docs, Confluence, prior cases, Jira and runbooks are preserved as related knowledge but are not mislabeled as Salesforce KCS.
 
@@ -136,6 +178,12 @@ Typical blocker causes include:
 - material publication-boundary issue.
 
 A BLOCKER is not the same as a generation failure. The draft is preserved so the reviewer can resolve the issue.
+
+### Artifact readiness
+
+- **READY:** The automated checks did not identify a material validation requirement under their applicable rules. Human review remains mandatory.
+- **DRAFTABLE:** A useful draft is available but material validation is still required.
+- **NOT READY:** The available evidence, structure, or quality assessment cannot support treating the artifact as ready. Review the displayed reasons; a NOT READY indication must not be mistaken for automatic publication approval.
 
 ## Bounded repair
 
@@ -212,3 +260,5 @@ Even an automated READY state does not mean auto-approved or auto-published.
 The v1.0 team release intentionally favors conservative review behavior.
 
 Minor false-positive REVIEW/BLOCKER classification or dashboard wording differences can be refined from team feedback. The detailed downloaded artifact plus SME/Cortex validation remains the publication-safety boundary.
+
+For KCS-only step-by-step instructions, see [KCS-Only User Guide](KCS_ONLY_GUIDE.md). For the overall application, see [README](../README.md).
