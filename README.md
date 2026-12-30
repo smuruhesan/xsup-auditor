@@ -2,7 +2,7 @@
 
 **Two easy-to-use TACopilot tools for reviewing XSUP escalations and creating Knowledge-Centered Service (KCS) drafts.**
 
-Built for the APAC Cortex TAC team, these tools run in your existing **signed-in TACopilot session** as Chrome bookmarks. No browser extension, local programming setup or separate login is needed. **[Get started — installer page](Install_XSUP_Auditor_and_KCS_Generator.html).**
+Built for the APAC Cortex TAC team, these tools run in your existing **signed-in TACopilot session** as Chrome bookmarks. No browser extension, local programming setup or separate login is needed. **[Install XSUP Auditor & KCS Generator](https://smuruhesan.github.io/xsup-auditor/)** 
 
 ## What can I do with them?
 
@@ -15,21 +15,25 @@ You can run **either tool independently**. For a case that needs both, run the *
 
 > **Important:** These are internal decision-support tools. They **do not update Jira or Salesforce, post comments, or publish KCS articles**. Always verify recommendations before acting. KCS output is an **internal draft requiring SME validation**, even when the automatic quality check passes.
 
-## 1. Install with the [XSUP Auditor & KCS Generator installer](Install_XSUP_Auditor_and_KCS_Generator.html)
+## 1. Install XSUP Auditor & KCS Generator
 
-The **[Install XSUP Auditor and KCS Generator](Install_XSUP_Auditor_and_KCS_Generator.html)** page is the recommended offline installer. It has **two green drag-and-drop buttons**, one for each bookmarklet.
+**[Open the Live Installer](https://smuruhesan.github.io/xsup-auditor/)**
 
-1. **Download and extract** the repository ZIP to your computer.
-2. Open the downloaded **[Install the tools](Install_XSUP_Auditor_and_KCS_Generator.html)** file in **Google Chrome**. You should see **XSUP Auditor v2** and **KCS Generator v2** installation cards. Open the rendered HTML file, **not** GitHub's source-code preview.
-3. Show Chrome's **bookmarks bar**: **Mac:** `⌘ Shift B` · **Windows:** `Ctrl Shift B` (or Chrome menu → **Bookmarks and lists** → **Show bookmarks bar**).
-4. **Drag** the green **XSUP Auditor v2** button onto the bookmarks bar. Then drag **KCS Generator v2** onto it. Install one or both. **Drag rather than click** the buttons on the installer page.
-5. Sign in to [TACopilot](https://taco.paloaltonetworks.com:3009/taco/), then **click the saved bookmark** to open the tool inside TACopilot.
+The installer provides two independent tools: **XSUP Auditor v2** and **KCS Generator v2**. You can install either or both depending on your workflow. No ZIP download, browser extension, or local programming setup is required.
 
-**If dragging is blocked:** Click **Copy Bookmark URL** in the installer, open Chrome **Bookmark Manager**, add a bookmark with the tool's name, and paste the entire copied `javascript:` URL into its URL field. Follow company browser policies; do not bypass restrictions. The installer also includes Copy/Download JavaScript options for approved DevTools Snippets usage.
+1. Open the **[Live Installer](https://smuruhesan.github.io/xsup-auditor/)** in your PAB browser.
+2. Show PAB's **bookmarks bar**: **Mac:** `⌘ Shift B` · **Windows:** `Ctrl Shift B`.
+3. Drag the green **XSUP Auditor v2** and/or **KCS Generator v2** button onto your bookmarks bar. **Drag rather than click** the buttons.
+4. Open [TACopilot](https://taco.paloaltonetworks.com:3009/taco/) and sign in.
+5. Click the installed bookmark to launch the selected tool within TACopilot.
 
-**When upgrading:** Installed bookmarks contain a snapshot of their version. After a release, reopen the updated **[Install the tools](Install_XSUP_Auditor_and_KCS_Generator.html)** and replace the old bookmarks. Updating files on GitHub alone **does not** update an installed bookmark.
+**If you previously installed the older XSUP Auditor:** Please remove or replace your old bookmark and install the updated versions from the live installer. Bookmarks contain a snapshot of the JavaScript and do not update automatically.
 
-More detail: [User Guide — Installation](docs/USER_GUIDE.md).
+**If drag-and-drop is blocked:** Use **Copy Bookmark URL** on the installer page, then create a bookmark manually in PAB Bookmark Manager and paste the entire `javascript:` URL. Follow your organization's browser security policies.
+
+**Documentation:** [User Guide](docs/USER_GUIDE.md) · [KCS-Only Workflow Guide](docs/KCS_ONLY_GUIDE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md).
+
+
 
 ## 2. Run an XSUP Audit
 
