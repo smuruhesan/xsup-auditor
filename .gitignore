@@ -1,15 +1,36 @@
-# macOS
+# Platform and local development
 .DS_Store
-
-# Local/debug/session artifacts
+__MACOSX/
+.idex/
+Backup/
 *.log
-*_Debug*.json
-*_Session*.json
 
-# Generated case artifacts — keep customer/case outputs out of the public repository
+# Never commit generated support-case artifacts (all versions)
 XSUP-*_Retrospective_Audit.html
 XSUP-*_KCS_Draft.html
 XSUP-*_KCS_Update_Proposal.html
 XSUP-*_Admin_Tech_Guide_Update_Proposal.html
 XSUP-*_Runbook_Draft.html
 XSUP-*_Known_Issue*.html
+*_Audit_*.html
+*_KCS_*.html
+*_Cortex_Brain_Validation.md
+*_Clean_SME_Review.md
+xsup-auditor-v2-batch-*.zip
+kcs-generator-v2-batch-*.zip
+*_Debug*.json
+*_Session*.json
+*.session.json
+
+# Browser outputs and credential backups
+*.har
+*.pem
+.env
+.env.*
+
+# Track the official dual-tool installer
+!/Install_XSUP_Auditor_and_KCS_Generator.html
+
+# Local release preparation files
+/Prepare_XSUP_GitHub_Release*.sh
+/XSUP_Auditor_KCS_Generator_Final_Repository_*.zip

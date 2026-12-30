@@ -1,140 +1,62 @@
-# Validation Checklist
+# Release Validation Checklist — v2 Auditor / KCS
 
-Use this checklist before a release update or after a meaningful source/workflow change.
+**Start here:** [Install XSUP Auditor & KCS Generator](../Install_XSUP_Auditor_and_KCS_Generator.html) · [README](../README.md) · [Release Notes](../RELEASE_NOTES.md)
 
-## Runtime / packaging
+Use before distributing a new installer or changing a source contract. The current packaged sources are **Auditor 2.2.4 / KCS 2.2.5**.
 
-- [ ] JavaScript syntax passes
-- [ ] `src/xsup-auditor.js` is the intended release source
-- [ ] `dist/XSUP_Auditor_JS.txt` matches the JavaScript source
-- [ ] bookmark installer decoded payload matches the JavaScript source
-- [ ] protected internal identifiers remain expected
-- [ ] bookmark runs only from the intended authenticated TACO/TACopilot path
-- [ ] panel renders without uncaught Auditor errors
+## Distribution and integrity
 
-## Preflight / staging
+- [ ] `node --check` succeeds on **both** `src/*-v2.js` files.
+- [ ] `node tools/sync-shared-blocks.js --check` says both shared blocks match.
+- [ ] `node tools/build-dist.js` and `node tools/build-dist.js --check` succeed.
+- [ ] `node tests/test_installer.js` and `node tests/test_documentation.js` confirm both `javascript:` payloads decode to the exact UTF-8 source and SHA-256 displays match.
+- [ ] `Install_XSUP_Auditor_and_KCS_Generator.html`, `index.html` and `dist/XSUP_Auditor_Bookmark_Installer.html` are byte-identical, and v1 legacy installer remains separate.
+- [ ] Locally open `Install_XSUP_Auditor_and_KCS_Generator.html` in managed Chrome and **drag each bookmarklet** to the bookmarks bar; check that both names and complete URLs survive browser installation.
+- [ ] Manually installed **Copy bookmark URL** fallback and optional Download .js buttons work where permitted.
+- [ ] Reinstall procedure is clear: prior bookmarks will **not** auto-update.
 
-- [ ] Load XSUPs stages jobs without starting generation
-- [ ] Load as KCS Only stages direct-KCS jobs
-- [ ] per-row Workflow selection works
-- [ ] per-row Run Mode selection works
-- [ ] Run Selected runs only checked staged rows
-- [ ] Choose SFDC pauses only the affected row
-- [ ] manual SFDC fallback works when automatic mapping is unavailable
-- [ ] product confirmation pauses only the affected row
+## Core regression tests
 
-## Worker / concurrency behavior
+- [ ] `node tests/test_taco_url_scope.js src/xsup-auditor-v2.js` passes.
+- [ ] `node tests/test_taco_url_scope.js src/kcs-generator-v2.js` passes.
+- [ ] `node tests/test_direct_kcs_primary.js` passes.
+- [ ] `node tests/test_v2_adapter.js` and `node tests/test_v2_apps.js` pass with current contracts.
+- [ ] Optional `node tests/test_v2_ui_smoke.js` **runs and passes**, or is explicitly marked skipped (jsdom dependency absent).
+- [ ] `src/` changes are restricted to the documented UI/formatting fixes; generation schemas, field policies, gates and TACO protocol are unchanged.
 
-- [ ] XSUP/TACO worker selector supports 2 / 3 / 5 / 10
-- [ ] default XSUP/TACO worker count is 2
-- [ ] two Knowledge workers can operate independently
-- [ ] shared Case Chat generation cap remains 2
-- [ ] higher XSUP/TACO worker selection does not bypass the Case Chat cap
-- [ ] Knowledge work does not unnecessarily block XSUP/TACO collection work
+## Controlled live TACopilot checks
 
-## TACO
+- [ ] Each bookmarklet opens separately in an authenticated `/taco` case; both can coexist.
+- [ ] Load preflight resolves paired XSUP/SFDC, 8-digit case and product; spinner and status settle.
+- [ ] Auto first run generates when needed; second Auto run reuses compatible TACO/Case Chat. Verify the **Processing & Reuse History** and IDs.
+- [ ] Explicit **Rerun Only** bypasses selected Case Chat reuse; **Fresh TACO** starts fresh TACO then downstream output.
+- [ ] Fujin/Volundr engine ID and case_id guards reject cross-case contamination; no sensitive engine codenames in ordinary user-facing header.
+- [ ] Case Chat generation shared two-slot limit holds even with Parallel Workers 10 or All.
+- [ ] 422/error details remain visible and bounded retries don't create uncontrolled duplicate posts.
 
-- [ ] usable current TACO can be reused
-- [ ] active selected TACO creates a hard downstream wait barrier
-- [ ] missing TACO can start automatically
-- [ ] explicit Regenerate TACO starts a fresh analysis
-- [ ] Stop All cancels local wait/polling as far as possible
-- [ ] server-side work already accepted is not falsely reported as cancelled
+## Auditor and policy
 
-## Automatic reuse
+- [ ] XDR/XSIAM, XSOAR (`session_candidate`) and Cortex Cloud (`Works as Implemented` included) triggers match approved current policy.
+- [ ] With no saved Jira fields, Technical Assessment shows **Saved Jira value not verified** and candidate recommendations (not false confirmed changes).
+- [ ] With supplied TSV current values, mismatch/eligibility comparisons are evidence-backed.
+- [ ] Review Paste and All Available Reference Sources retain correct formatting and links.
 
-- [ ] exact compatible completed Audit can be reused in Automatic mode
-- [ ] exact compatible Knowledge can be reused in Automatic mode
-- [ ] newer Jira/SFDC evidence prevents stale downstream reuse
-- [ ] product mismatch prevents incompatible downstream reuse
-- [ ] failed prior result is not reused as successful
-- [ ] code/UI change alone does not automatically force regeneration
+## KCS content and safety
 
-## Explicit Regenerate semantics
+- [ ] Case Chat can suggest **CREATE / UPDATE EXISTING / NO KCS** with mergeability reasoning and human confirmation required.
+- [ ] KCS-only without prior Audit uses native TACO and source evidence.
+- [ ] KCS v2.2.5 can consume compatible Auditor v2.2.3/v2.2.4 and KCS v2.2.3/v2.2.4 generation outputs in Auto.
+- [ ] Two-pass draft/quality works; `PASS_WITH_REVIEW` doesn't cause an unnecessary third repair pass.
+- [ ] FAIL/missing JSON/deterministic errors/BLOCKER prevent clean SME copy.
+- [ ] Full report displays **internal-only SME banner** and only one visible article; inline review callouts and citation links work.
+- [ ] Duplicate SOURCE reminders are consolidated for display without dropping underlying checks.
+- [ ] Clean copy omits known internal/customer references and keeps public docs links.
+- [ ] Collapsed Internal Notes / Processing & Reuse History remain accessible.
+- [ ] Cortex Brain Copy and Markdown Download use identical approved internal validation payloads; **not customer-facing**.
 
-- [ ] Regenerate Audit produces a fresh Audit Case Chat
-- [ ] Regenerate Audit does not reuse an exact old prompt/result
-- [ ] Regenerate Knowledge produces fresh Knowledge
-- [ ] Regenerate Knowledge does not reuse an exact old Knowledge prompt/result
-- [ ] Regenerate Audit + Knowledge refreshes both stages
-- [ ] Regenerate KCS refreshes direct-KCS output
-- [ ] TACO remains reusable unless the Run Mode explicitly requests fresh TACO
-- [ ] Audit-only and KCS-only modes expose only applicable Run Modes
+## Delivery and acceptance
 
-## Audit
-
-- [ ] correct product policy applied
-- [ ] only applicable Support-owned fields reviewed
-- [ ] current saved field values come from trusted structured data only
-- [ ] technical assessment is independent of saved current value
-- [ ] TACO-generated customer response is not treated as proof of sent communication
-- [ ] source/evidence boundaries are preserved
-- [ ] Review Paste Comment remains concise and actionable
-- [ ] backend-only identifiers are not unnecessarily exposed in human-facing summary text
-
-## Knowledge routing
-
-- [ ] Knowledge Worthiness evaluated before CREATE
-- [ ] no Salesforce KCS found does not automatically mean CREATE
-- [ ] actual Salesforce KCS candidate identity is preserved
-- [ ] canonical Salesforce `Knowledge__kav/.../view` URL used
-- [ ] Markdown/link residue cannot corrupt KCS href
-- [ ] existing KCS coverage and missing content captured
-- [ ] identified KCS + meaningful overlap triggers mergeability gate
-- [ ] mergeable overlap prefers UPDATE
-- [ ] CREATE with overlap requires explicit DISTINCT-scope justification
-- [ ] related docs/cases/Jira are not mislabeled as Salesforce KCS
-- [ ] direct KCS can preserve/reference related existing KCS
-
-## Knowledge quality
-
-- [ ] independent quality review runs for fresh generation
-- [ ] deterministic checks run after generation/review
-- [ ] one bounded repair only
-- [ ] derivative/AI-only material authority can block
-- [ ] derivative source does not block solely because it exists when stronger original authority independently supports the claim
-- [ ] exact commands/query/API/config/version details are validated or reviewed
-- [ ] read-only API/JSON output is not incorrectly treated as runnable config
-- [ ] equivalent runnable content receives consistent review state
-- [ ] internal implementation detail is generalized/routed TAC-only unless maintained public authority supports reuse
-- [ ] Source References present
-- [ ] claim-level `[R#]` references work
-- [ ] no internal reuse metadata leaks into publication body
-
-## Cortex Brain export
-
-- [ ] SME Validation Tools appear at the very bottom of KCS-family HTML
-- [ ] controls are small/low-profile
-- [ ] Copy for Cortex Brain works offline from saved HTML
-- [ ] Download for Cortex Brain works offline from saved HTML
-- [ ] Copy and Download use the same payload
-- [ ] mandatory validation warning present
-- [ ] `NOT PUBLICATION READY` present
-- [ ] clean KCS title/body present
-- [ ] Internal Notes — TAC Only preserved when present
-- [ ] `[R#]` references preserved
-- [ ] Source References preserved
-- [ ] XSUP Auditor REVIEW/BLOCKER UI excluded
-- [ ] final Cortex assessment asks for READY / CHANGES REQUIRED / BLOCK
-
-## HTML / reports
-
-- [ ] Audit HTML renders
-- [ ] KCS Draft renders
-- [ ] KCS Update Proposal renders
-- [ ] Admin/Tech Guide proposal renders
-- [ ] links are safe/canonical
-- [ ] code fences render correctly
-- [ ] ordered procedures remain correctly numbered
-- [ ] review callouts do not corrupt headings/HTML attributes
-- [ ] individual downloads work
-- [ ] Download All / ZIP actions work where applicable
-
-## Pilot-release acceptance
-
-- [ ] no systemic Audit-generation failure
-- [ ] no systemic Knowledge-generation failure
-- [ ] Regenerate/Reuse behavior matches selected Run Mode
-- [ ] questionable technical content is surfaced for REVIEW/BLOCKER instead of silently published
-- [ ] generated KCS remains a draft requiring human/SME validation
-- [ ] known minor UI/status/review-classification issues are documented rather than treated as publication approval
+- [ ] HTML, ZIP, SME clean Markdown and Cortex Brain Markdown files actually appear in Chrome Downloads / selected folder.
+- [ ] Browser delivery uncertainty is presented accurately; generation completion is not misreported as failure.
+- [ ] Actual live workflows have been approved by the responsible reviewer before team release.
+- [ ] Documentation/release notes are updated, `git status` contains no customer files/secrets, and installed bookmark URLs are refreshed for the team.

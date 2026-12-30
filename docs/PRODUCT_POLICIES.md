@@ -1,153 +1,32 @@
-# Product Policies
+# Product Policies — v2 Auditor
 
-One common Auditor engine supports three retrospective profiles.
+**Start here:** [Install XSUP Auditor & KCS Generator](../Install_XSUP_Auditor_and_KCS_Generator.html) · [README](../README.md) · [Release Notes](../RELEASE_NOTES.md)
 
-Only the product-specific trigger and applicable fields change.
+These are **XSUP retrospective candidate triggers** for the standalone **XSUP Auditor v2.2.4**, not a blanket rule for generating Knowledge. The independent KCS Generator accepts XSUP or SFDC cases regardless of retrospective eligibility. The tool reviews **only the Support-owned fields applicable to the selected product profile**.
 
----
+## XDR / XSIAM
 
-# XDR/XSIAM
+- **Candidate trigger:** current `Resolution = Functions as designed`.
+- **Reviewed field:** Resolution.
+- Without the actual saved Resolution value, a Technical Assessment can suggest an evidence-backed candidate but cannot verify a mismatch or eligibility. No automatic Jira update.
 
-## In scope
+## XSOAR
 
-```text
-Resolution = Functions as designed
-```
+- **Candidate trigger:** `Fix Type = None` **or** `Fix Type = Functions as designed` **or** Flag/Label contains `session_candidate`, case-insensitively (`Session_candidate` and `SESSION_CANDIDATE` match).
+- **Reviewed fields:** only the triggering Fix Type and/or Flag/Label. Resolution/RCA are not normally part of this product retrospective profile.
 
-## Review
+## Cortex Cloud
 
-Primary field:
+- **Candidate trigger:** actual `Resolution` equals **Duplicate**, **Not a Bug**, **Environment/Config issue**, **Invalid**, **Functions as designed**, **Works as Implemented**, or **Non Issue**; **OR** actual `RCA` includes **User Error**.
+- **Reviewed fields:** Resolution when a Resolution trigger applies; RCA when its trigger applies; both if both apply. Fix Type and Flag/Label are not normal Cortex Cloud retrospective fields.
+- The **RCA field is multi-select** (up to two distinct allowed values in the generated field assessment). A **RCA Category** is not a substitute for the actual RCA field. Valid RCA category choices include `Configuration Issue`, `User Error`, `3rd Party Integration/Vendor`, and exact `Moved to RFE`; use the current supported Jira schema as implemented in source, not guessed labels.
+- **Boundary:** `Configuration Issue` relates to missing/incomplete/mismatched configuration; `User Error` describes incorrect manual user/admin action. `3rd Party Integration/Vendor` should not be inferred from every customer-side event. SME verification and case evidence decide when multiple categories are justified.
 
-**Resolution**
+## Two evidence modes
 
-Other fields are normally NOT APPLICABLE unless approved original ticket evidence explicitly establishes them as part of that retrospective policy.
+- **Technical Assessment (default, no saved Jira TSV):** Case Chat assesses the technical fit of candidate values. Report labels them **ASSESSED** and **Saved Jira value not verified**. Do not paste unverified `Set` instructions into Jira.
+- **Saved-field comparison (TSV provided):** compare supplied current values with the recommended values and eligible trigger rules. The reviewer must verify that pasted fields are the current saved Jira state.
 
-If current Resolution cannot be established:
+## Product selection and safeguards
 
-**UNDETERMINED**
-
-If current Resolution is established and does not match the trigger:
-
-**OUT OF SCOPE**
-
----
-
-# XSOAR
-
-## In scope
-
-Either:
-
-```text
-Label / Flag contains Session_candidate
-```
-
-or:
-
-```text
-Fix Type = None
-```
-
-or:
-
-```text
-Fix Type = Functions as designed
-```
-
-## Review
-
-Review only the fields that triggered the candidate:
-
-- Fix Type
-- Flag / Label
-
-If both triggers are present, review both.
-
-Resolution/RCA are normally NOT APPLICABLE unless explicitly part of the approved retrospective policy.
-
----
-
-# Cortex Cloud
-
-## In scope
-
-Resolution is one of:
-
-```text
-Duplicate
-Not a Bug
-Environment/Config issue
-Invalid
-Functions as designed
-Non Issue
-```
-
-or:
-
-```text
-RCA = User Error
-```
-
-## Review
-
-- Review Resolution only when its value matches the Resolution trigger.
-- Review RCA only when actual RCA is `User Error`.
-- If both triggers exist, review both.
-
-## Important
-
-**RCA Category is not the actual RCA field.**
-
-If actual RCA cannot be established from original ticket evidence:
-
-**UNDETERMINED**
-
-Fix Type / Flag are normally NOT APPLICABLE unless explicitly included in policy.
-
----
-
-# Product detection
-
-The Auditor scores product evidence.
-
-Stronger structured evidence has more weight than incidental text.
-
-High confidence:
-
-```text
-continue automatically
-```
-
-Ambiguous / low confidence:
-
-```text
-pause that XSUP for reviewer confirmation
-```
-
----
-
-# Product override
-
-Product selection is part of Audit/Knowledge compatibility.
-
-Changing product:
-
-- re-evaluates Audit/Knowledge
-- can reuse current TACO if still valid
-- prevents accidentally reusing another product profile's retrospective
-
----
-
-# Direct Generate KCS and product policy
-
-The product profiles above govern **retrospective eligibility and Support-owned field review**.
-
-The **Generate KCS** workflow is different:
-
-- it may start from an XSUP or SFDC case;
-- it still detects/confirms product context;
-- it does not evaluate the retrospective trigger;
-- it does not review Resolution/RCA/Fix Type/Flag/Label;
-- it sends the case directly to KCS generation and the common Knowledge quality pipeline.
-
-Therefore an XSUP/SFDC case can be useful for direct KCS generation even when it is not being processed as a retrospective candidate.
+TACopilot investigation product has high priority, with structured case evidence also contributing. Ambiguous/low-confidence results are reviewed or overridden manually. Product choice and evidence affect reuse eligibility. The tool must never silently treat `Deferred`/`Defer` as an allowed Resolution recommendation.

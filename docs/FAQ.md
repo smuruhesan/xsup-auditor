@@ -1,141 +1,42 @@
-# FAQ
+# FAQ — v2 Standalone Tools
 
-## Is this production automation or an internal pilot?
+**Start here:** [Install XSUP Auditor & KCS Generator](../Install_XSUP_Auditor_and_KCS_Generator.html) · [README](../README.md) · [Release Notes](../RELEASE_NOTES.md)
 
-This is the **v1.0 Initial Team Release**, intended for internal team use and feedback.
+## Where do I install them?
+Use repository-root **`Install_XSUP_Auditor_and_KCS_Generator.html`**, opened as a rendered local HTML file or on an approved hosting site. Show Chrome bookmarks bar and drag **two independent green buttons**: Auditor v2.2.4 and KCS Generator v2.2.5. If dragging is blocked, manually create a bookmark using the **Copy bookmark URL** control (full `javascript:` URL). Install only in accordance with browser policy.
 
-The core Audit/KCS workflow is ready for use, but minor UI/status and review-classification refinements may continue.
+## Does updating GitHub update my bookmarks?
+**No.** Each bookmarklet contains an embedded snapshot of the JavaScript. Reopen the newly generated `Install_XSUP_Auditor_and_KCS_Generator.html` and replace both bookmarks as applicable.
 
-## Does the tool modify Jira or Salesforce automatically?
+## Can I run only KCS or only Audit?
+**Yes.** The tools are separate, but can run together on the same authenticated `/taco` tab without UI ID collisions. KCS can reuse a validated compatible Audit or fall back to original case evidence and TACO.
 
-No.
+## What does Auto reuse?
+It checks TACO freshness, case/product/engine/investigation context, reuse schema and report/evidence fingerprints. Auditor accepts compatible v2.2.3/v2.2.4 Audit generation; KCS v2.2.5 can reuse compatible KCS v2.2.3/v2.2.4/v2.2.5 and Auditor v2.2.3/v2.2.4. New evidence can require fresh generation. Backend TACO release version is not independently verified.
 
-It generates decision-support output, Review Paste content and Knowledge drafts/proposals. A human remains responsible for any ticket change or publication action.
+## How do I force a fresh result?
+Use **Rerun Audit Only** or **Rerun KCS Only** for new Case Chat output while retaining usable TACO. **Fresh TACO + …** refreshes TACO and downstream analysis. `Auto` is the reuse path.
 
-## Does it automatically publish KCS?
+## Does the tool modify ticket fields or publish KCS?
+**No.** Audit field values are candidates unless verified against current saved Jira values; Knowledge is always an internal draft requiring SME validation and manual publication.
 
-No.
+## What does the Parallel Workers selector mean?
+Worker options 2/5/10/All allow parallel read/preflight/TACO work. **Only two simultaneous Case Chat generations are permitted across both bookmarklets in the same tab.**
 
-Generated Knowledge is always a draft/proposal for human review.
+## Does KCS check existing articles and prefer UPDATE?
+The KCS Case Chat prompt searches available Salesforce Knowledge and related product guidance, comparing content match and mergeability; UPDATE EXISTING is preferred for a strong/partial matching article. CREATE is allowed for a distinct reusable gap; NO KCS when unwarranted. The model's search is not independently exhaustive; confirm the existing article and chosen action before publication. Related Jira/Confluence docs do not automatically equal an existing Salesforce KCS.
 
-## What products are supported?
+## What does PASS_WITH_REVIEW mean?
+Quality review returned a useful draft but identified validation/source/SME reminders. The **clean SME draft can be copied only if no actual deterministic errors or BLOCKER items remain and the JSON review is valid**. Neither PASS nor PASS_WITH_REVIEW means publication approval.
 
-- XDR/XSIAM
-- XSOAR
-- Cortex Cloud
+## Why does the report show fewer review items than raw Case Chat?
+KCS v2.2.5 consolidates overlapping deterministic and model SOURCE reminders in the displayed summary while retaining underlying checks. Source reference count (R1–R5, etc.) counts distinct cited sources, not review issues.
 
-See [Product Policies](PRODUCT_POLICIES.md).
+## Is “Not in TACO-retrieved index” proof a link is wrong?
+No; it only means the URL was not among URLs retrieved by that TACO response. Independently verify reachability and technical content.
 
-## What is the current start/run workflow?
+## What is the Cortex Brain export?
+An internal validation package containing the draft, references and potentially TAC-only context, plus instructions for independent SME checking. **Do not send it to customers.**
 
-1. **Load XSUPs** or **Load as KCS Only**.
-2. Choose each row's **Workflow** and **Run Mode**.
-3. Select the rows.
-4. Click **Run Selected**.
-
-Loading alone does not start TACO, Audit or Knowledge generation.
-
-## What does Automatic — reuse valid results do?
-
-It reuses TACO/Audit/Knowledge only when the result is compatible and still valid for the current source evidence.
-
-Newer Jira/SFDC evidence prevents stale downstream reuse.
-
-## Does Regenerate really create a new Case Chat?
-
-Yes.
-
-Explicit **Regenerate Audit**, **Regenerate Knowledge**, **Regenerate Audit + Knowledge**, and **Regenerate KCS** bypass existing Case Chat reuse for the selected stage.
-
-Automatic mode is the path that may reuse compatible results.
-
-## What is Regenerate TACO Analysis + ...?
-
-It explicitly creates a fresh TACO analysis and then regenerates the selected downstream Audit/Knowledge/KCS stages.
-
-Use it only when a full source re-analysis is intended.
-
-## How many XSUPs can run at once?
-
-XSUP/TACO worker parallelism is selectable:
-
-- 2
-- 3
-- 5
-- 10
-
-Default: 2.
-
-## How many Knowledge jobs can run at once?
-
-Two Knowledge workers are available.
-
-## Why can I select 10 workers if Case Chat only runs two generations at once?
-
-XSUP/TACO collection work can run with higher parallelism, but the tool keeps a shared **Case Chat generation cap of 2** to avoid excessive concurrent AI-generation load.
-
-## How does the tool choose CREATE KCS vs UPDATE EXISTING KCS?
-
-The retrospective Audit performs a Knowledge-worthiness and destination decision.
-
-When a specific Salesforce KCS already covers meaningful material, the workflow checks whether the new gap can be merged into it.
-
-- Mergeable overlap → UPDATE is preferred.
-- CREATE requires a distinct scope/task/symptom/workflow/audience justification.
-
-Product docs, Confluence, prior cases and Jira can be related knowledge without being a Salesforce KCS.
-
-## Can direct KCS mode still create a new KCS if an existing one is found?
-
-Yes, when the reviewer intentionally wants a separate article and the scope is genuinely distinct.
-
-The new draft should preserve/reference the related existing KCS instead of pretending no related knowledge exists.
-
-## What do REVIEW and BLOCKER mean?
-
-**REVIEW** means a generated draft is useful but a named technical/currentness/scope/source item still needs validation.
-
-**BLOCKER** means a material issue must be resolved before the content can be treated as publication-ready.
-
-These are safety signals, not necessarily generation failures.
-
-## What is Cortex Brain validation?
-
-Downloaded KCS-family HTML contains small **SME Validation Tools** at the bottom:
-
-- Copy for Cortex Brain
-- Download for Cortex Brain
-
-The exported payload contains the clean KCS, source references and a mandatory independent-validation prompt.
-
-It is marked **NOT PUBLICATION READY**.
-
-## Why does the Cortex export not include the XSUP Auditor REVIEW/BLOCKER UI?
-
-The Cortex Brain export is intentionally independent.
-
-It receives the clean proposed KCS plus evidence references and validation instructions so it can challenge the technical content itself.
-
-## Should I publish an article because the dashboard says READY?
-
-No automated status replaces human validation.
-
-Use the downloaded Knowledge artifact's detailed review/blocker content, source references and required SME/Cortex validation before publication.
-
-## Why might the dashboard and downloaded artifact wording differ?
-
-The v1.0 pilot can still have minor status-label propagation differences in edge cases.
-
-For publication/reuse decisions, the downloaded artifact's detailed quality result and review/blocker items take precedence over a summary dashboard label.
-
-## What is Stop All?
-
-It stops the Auditor's local queues/polling/requests as far as possible.
-
-A server-side TACO/Case Chat task already submitted may continue.
-
-## Should I report issues and edge cases?
-
-Yes. The purpose of the first team release is to collect real usage feedback.
-
-When reporting a tool issue, provide the XSUP only through an approved internal channel and include the expected behavior, actual behavior and visible stage/status. Do not place customer-sensitive diagnostics in an unapproved GitHub issue.
+## Why didn't my HTML download appear?
+Automatic download means the browser click was requested, not that disk storage was confirmed. Check Downloads, download prompts, Save Folder permissions and any manual fallback link. See [Troubleshooting](TROUBLESHOOTING.md).

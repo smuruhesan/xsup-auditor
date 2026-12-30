@@ -1,296 +1,89 @@
 # XSUP Auditor & KCS Generator
 
-**v1.0 · Initial Team Release (internal pilot)**
+**Two easy-to-use TACopilot tools for reviewing XSUP escalations and creating Knowledge-Centered Service (KCS) drafts.**
 
-XSUP Auditor & KCS Generator is an internal APAC Cortex TAC decision-support and Knowledge-generation tool. It runs inside TACopilot using the reviewer's existing authenticated session.
+Built for the APAC Cortex TAC team, these tools run in your existing **signed-in TACopilot session** as Chrome bookmarks. No browser extension, local programming setup or separate login is needed. **[Get started — installer page](Install_XSUP_Auditor_and_KCS_Generator.html).**
 
-The v1.0 team release is intentionally a **pilot**: the core Audit/KCS generation workflow is ready for team use and feedback, while minor UI/status and review-classification refinements may continue in later updates.
+## What can I do with them?
 
-The tool does **not** automatically modify Jira/SFDC and does **not** automatically publish Knowledge.
+| Tool | Use it for | Output |
+| --- | --- | --- |
+| **XSUP Auditor v2.2.4** | Review an XSUP case, Engineering findings and product-specific Jira field decisions. | Retrospective Audit HTML, suggested Resolution/RCA and other applicable field values, evidence references and a **Review Paste** for Jira. |
+| **KCS Generator v2.2.5** | Draft a new troubleshooting article or propose an update to an existing article. | **CREATE / UPDATE EXISTING / NO KCS** recommendation, article with review callouts, clean draft for SME review and a **Cortex Brain validation package**. |
 
-> **Only need to generate KCS articles?** You can use **Load as KCS Only**, skip the retrospective Audit, and generate a KCS Draft or Existing KCS Update Proposal. Start with the [KCS-Only User Guide](docs/KCS_ONLY_GUIDE.md). For article selection and publication rules, see [Knowledge Quality](docs/KNOWLEDGE_QUALITY.md).
+You can run **either tool independently**. For a case that needs both, run the **Auditor first**, then the **KCS Generator**; the KCS tool can automatically use a compatible Audit decision.
 
-## Supported product profiles
+> **Important:** These are internal decision-support tools. They **do not update Jira or Salesforce, post comments, or publish KCS articles**. Always verify recommendations before acting. KCS output is an **internal draft requiring SME validation**, even when the automatic quality check passes.
 
-- **XDR/XSIAM**
-- **XSOAR**
-- **Cortex Cloud**
+## 1. Install with the [XSUP Auditor & KCS Generator installer](Install_XSUP_Auditor_and_KCS_Generator.html)
 
-## Main workflows
+The **[Install XSUP Auditor and KCS Generator](Install_XSUP_Auditor_and_KCS_Generator.html)** page is the recommended offline installer. It has **two green drag-and-drop buttons**, one for each bookmarklet.
 
-The current UI uses a preflight model:
+1. **Download and extract** the repository ZIP to your computer.
+2. Open the downloaded **[Install the tools](Install_XSUP_Auditor_and_KCS_Generator.html)** file in **Google Chrome**. You should see **XSUP Auditor v2** and **KCS Generator v2** installation cards. Open the rendered HTML file, **not** GitHub's source-code preview.
+3. Show Chrome's **bookmarks bar**: **Mac:** `⌘ Shift B` · **Windows:** `Ctrl Shift B` (or Chrome menu → **Bookmarks and lists** → **Show bookmarks bar**).
+4. **Drag** the green **XSUP Auditor v2** button onto the bookmarks bar. Then drag **KCS Generator v2** onto it. Install one or both. **Drag rather than click** the buttons on the installer page.
+5. Sign in to [TACopilot](https://taco.paloaltonetworks.com:3009/taco/), then **click the saved bookmark** to open the tool inside TACopilot.
 
-1. **Load XSUPs** or **Load as KCS Only**.
-2. Review each staged row.
-3. Choose the **Workflow** and **Run Mode** for each XSUP.
-4. Select the rows to run.
-5. Click **Run Selected**.
+**If dragging is blocked:** Click **Copy Bookmark URL** in the installer, open Chrome **Bookmark Manager**, add a bookmark with the tool's name, and paste the entire copied `javascript:` URL into its URL field. Follow company browser policies; do not bypass restrictions. The installer also includes Copy/Download JavaScript options for approved DevTools Snippets usage.
 
-### Workflow choices
+**When upgrading:** Installed bookmarks contain a snapshot of their version. After a release, reopen the updated **[Install the tools](Install_XSUP_Auditor_and_KCS_Generator.html)** and replace the old bookmarks. Updating files on GitHub alone **does not** update an installed bookmark.
 
-- **Audit + Knowledge** — retrospective Audit, then only the Knowledge actions selected by the validated Audit.
-- **Audit only** — retrospective findings without automatic Knowledge generation.
-- **KCS only** — dedicated KCS-family generation without retrospective Support-owned field review.
+More detail: [User Guide — Installation](docs/USER_GUIDE.md).
 
-### Run Mode
+## 2. Run an XSUP Audit
 
-For Audit + Knowledge:
+1. Open TACopilot and click **XSUP Auditor v2** from your bookmarks bar.
+2. Enter an XSUP number, such as `XSUP-12345`, and click **Load**. For a batch, enter one case per line.
+3. Check the matched **Salesforce case** and **product**. Resolve any selection prompts.
+4. Keep **Auto (Smart Reuse)** selected for a normal run, then click **Run** for one case or **Run All** for the batch.
+5. Review the generated Audit: technical conclusion, suggested Jira fields, supporting references and **Review Paste**.
+6. **Check the actual saved fields in Jira** before updating anything or posting the Review Paste yourself.
 
-- **Automatic — reuse valid results**
-- **Regenerate Audit**
-- **Regenerate Knowledge**
-- **Regenerate Audit + Knowledge**
-- **Regenerate TACO Analysis + Audit + Knowledge**
+The Audit recommends field values; it cannot confirm that a saved Jira value needs changing unless that value is available for comparison. For product-specific rules and saved-field TSV input, see [Product Policies](docs/PRODUCT_POLICIES.md) and the [User Guide](docs/USER_GUIDE.md).
 
-For Audit-only and KCS-only, the available choices are narrowed to the applicable stages.
+## 3. Generate a KCS draft
 
-**Regenerate means fresh generation for that selected stage.** Explicit Regenerate options bypass existing Case Chat reuse for the selected stage. Automatic mode keeps the safe reuse behavior.
+1. In TACopilot, click **KCS Generator v2**. You can start with an **XSUP number** or **Salesforce case number**; an Audit is optional.
+2. Enter the case, click **Load**, confirm the details and choose **Run** (or **Run All**).
+3. Review the recommendation: **CREATE**, **UPDATE EXISTING**, or **NO KCS**. The generator considers existing Salesforce Knowledge and related documentation and prefers updating a suitable existing article. **You must verify the search and proposed match**; existing-article discovery is not guaranteed to be exhaustive.
+4. Read the **KCS article with review callouts** and the listed source, validation and SME findings.
+5. If allowed by the quality gate, use **Copy Clean KCS (SME draft)** or download its Markdown file. Use **SME Validation Tools** to send the review package to Cortex Brain through an **approved internal workflow**.
+6. Obtain technical/source validation and publication approval through your normal process. **Do not send the complete HTML report or Cortex Brain package to customers**; they can contain confidential TAC-only context.
 
-## Quick Start
+More detail: [Knowledge Quality and publication safeguards](docs/KNOWLEDGE_QUALITY.md).
 
-### Bookmark installer — recommended
+## 4. Which mode should I choose?
 
-Use:
-[XSUP_Auditor_Bookmark_Installer.html](dist/XSUP_Auditor_Bookmark_Installer.html)
+| Mode | When to use it |
+| --- | --- |
+| **Auto (Smart Reuse)** | **Recommended.** Reuses compatible, current TACO and Case Chat results when possible. |
+| **Rerun Audit Only / Rerun KCS Only** | Creates a fresh Audit or KCS Case Chat response while keeping usable TACO analysis. |
+| **Fresh TACO + Audit / Fresh TACO + KCS** | Starts a fresh TACO investigation and regenerates the selected output. |
 
-1. Open the HTML file locally in Chrome.
-2. Show the bookmarks bar.
-3. Drag the **XSUP Auditor** button to the bookmarks bar, or use **Copy bookmark URL**.
-4. Open an authenticated TACopilot/TACO page.
-5. Click the bookmark.
-6. Load the XSUP/SFDC jobs, select Workflow/Run Mode, then click **Run Selected**.
+**Downloads:** Reports can download automatically, or use **Download HTML** / **Download All (ZIP)**. Check Chrome's Downloads folder: automatic download requests do not guarantee a file was saved.
 
-**For KCS-only users:** Choose **Load as KCS Only**, verify the linked XSUP/SFDC and product, select a Run Mode, then **Run Selected**. See [KCS-Only User Guide](docs/KCS_ONLY_GUIDE.md) for the resulting KCS workflow, limitations, and validation requirements.
+**Parallel runs:** Workers can run multiple cases, but Case Chat generation is limited to **two simultaneous requests across both tools in the same tab**.
 
-### Direct source / DevTools Snippet
+## 5. Help and detailed documentation
 
-Use either:
+| Read this | For more information about |
+| --- | --- |
+| [User Guide](docs/USER_GUIDE.md) | Installation, case inputs, dashboard, running jobs and downloads. |
+| [FAQ](docs/FAQ.md) | Common questions about Auto reuse, KCS decisions and quality results. |
+| [Product Policies](docs/PRODUCT_POLICIES.md) | XDR/XSIAM, XSOAR and Cortex Cloud retrospective eligibility and Jira fields. |
+| [KCS-Only Workflow Guide](docs/KCS_ONLY_GUIDE.md) | Using the KCS Generator independently, without running an Audit first. |
+| [Knowledge Quality](docs/KNOWLEDGE_QUALITY.md) | Existing-article checks, review items, publication gate and Cortex Brain validation. |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Bookmark issues, failed cases, TACO/Case Chat errors and missing downloads. |
+| [Security & Usage](docs/SECURITY_AND_USAGE.md) | Handling sensitive customer data and internal report sharing. |
+| [Release Notes](RELEASE_NOTES.md) | What's new and which versions to install. |
+| [Technical Guide](docs/TECHNICAL_GUIDE.md) · [Validation Checklist](docs/VALIDATION_CHECKLIST.md) | Maintainer setup, architecture, tests and release checks. |
+| [Support](SUPPORT.md) · [Disclaimer](DISCLAIMER.md) | Reporting problems and understanding tool limitations. |
 
-- `src/xsup-auditor.js`
-- `dist/XSUP_Auditor_JS.txt`
+**For maintainers:** The distribution builder, integrity tests and current verification status are documented in the [Technical Guide](docs/TECHNICAL_GUIDE.md), [Release Notes](RELEASE_NOTES.md) and [Final QA Report](FINAL_QA_REPORT.md). The friendly installer is the source to distribute; `index.html` remains an identical compatibility alias.
 
-The `.txt` file contains the same JavaScript and is provided for managed environments where direct `.js` handling is inconvenient.
+**Need help?** If a bookmark does not open, first check that you are on a signed-in `https://taco.paloaltonetworks.com:3009/taco/` page. Use the [Troubleshooting Guide](docs/TROUBLESHOOTING.md) and share only sanitized error information through your approved internal support channel.
 
-See [User Guide](docs/USER_GUIDE.md).
+---
 
-## Runtime / concurrency
-
-XSUP/TACO worker parallelism is reviewer-selectable:
-
-- **2** — default
-- **3**
-- **5**
-- **10**
-
-Knowledge generation uses **2 independent Knowledge workers**.
-
-For service safety, **Case Chat generation remains capped at 2 simultaneous generations across the queues**, even when XSUP/TACO worker parallelism is increased.
-
-## Retrospective Audit
-
-The retrospective:
-
-- resolves/validates XSUP and SFDC context;
-- detects or asks for the product;
-- reuses, waits for, starts or explicitly refreshes TACO as appropriate;
-- uses original Jira/SFDC evidence and current TACO context;
-- reviews only the Support-owned fields applicable to the selected product policy;
-- produces reviewer-facing findings and a Review Paste Comment;
-- determines whether a reusable Knowledge action is warranted.
-
-Knowledge actions can include:
-
-- `CREATE KCS`
-- `UPDATE EXISTING KCS`
-- `UPDATE ADMIN/TECH GUIDE`
-- `CREATE/UPDATE RUNBOOK`
-- `KNOWN ISSUE/RELEASE NOTE`
-- `NO KNOWLEDGE ACTION`
-- `UNDETERMINED`
-
-Knowledge worthiness is evaluated separately from the ticket-field decision.
-
-## Direct KCS: what topic does it choose?
-
-**KCS only** skips the retrospective field audit, but still uses the current TACO analysis, original Jira/SFDC/Engineering evidence, existing Salesforce Knowledge, and available maintained documentation. The script initializes an evidence basis with the best available TACO conclusion (verified conclusion, RCA, final report, then guidance). Case Chat uses the broader evidence to draft a reusable KCS.
-
-**The article topic is model-selected from this evidence.** The v1.0 JavaScript does not separately enumerate, rank, and present all distinct issues discussed in a case for selection. **One primary KCS-family artifact is requested per selected Direct KCS job**; multiple unrelated issues in one case do **not** automatically produce multiple KCS articles. A generated draft may focus on one issue or combine related context, so the reviewer must confirm that the article's topic, technical scope, and supporting evidence match the intended problem.
-
-Direct mode initially requests a new KCS, then may recommend an **Existing KCS Update Proposal** after comparing actual existing article content. Unlike Audit-led generation, this CREATE-to-UPDATE reconciliation is allowed in Direct KCS. For the full decision logic and multi-issue limitation, see [Knowledge Quality](docs/KNOWLEDGE_QUALITY.md) or the practical [KCS-Only User Guide](docs/KCS_ONLY_GUIDE.md).
-
-## Existing Knowledge / CREATE vs UPDATE
-
-An existing Salesforce KCS is content-compared before a duplicate article is recommended, when its actual content is available to the investigation.
-
-When an existing KCS has meaningful overlap:
-
-- **UPDATE is preferred when the existing article can absorb the missing reusable content.**
-- **CREATE requires a distinct-scope justification** showing that merging would materially confuse or over-broaden the existing article.
-
-Related product documentation, Confluence, prior cases, Jira and runbooks are treated as related knowledge, not automatically as an existing Salesforce KCS.
-
-Dedicated **KCS only** mode still allows a reviewer to deliberately create a separate KCS when appropriate, while preserving the relevant existing KCS reference in the new draft. Where the existing KCS content cannot be verified, the tool must not invent an update target; unresolved coverage requires review.
-
-## Knowledge quality and publication safety
-
-Generated Knowledge goes through:
-
-```text
-Generate draft
-  ↓
-Independent quality review
-  ↓
-Deterministic checks
-  ↓
-One evidence-bounded repair when appropriate
-  ↓
-Final READY / DRAFTABLE / NOT READY artifact-readiness state
-  ↓
-Claim-level REVIEW / REVIEW CURRENTNESS / BLOCKER, as applicable
-  ↓
-SME / Cortex Brain validation
-  ↓
-Human review and publication decision
-```
-
-The generated artifact can show:
-
-- **⚠ REVIEW**
-- **⚠ REVIEW CURRENTNESS**
-- **✕ BLOCKER**
-
-These are intentional safety signals. A generated article remains a draft/proposal even when no blocker is present; an automated READY does **not** mean publication approval.
-
-### Cortex Brain validation
-
-Downloaded KCS-family HTML files include a small **SME Validation Tools** section at the very bottom:
-
-- **Copy for Cortex Brain**
-- **Download for Cortex Brain**
-
-The exported payload contains:
-
-- a mandatory independent-validation prompt;
-- the clean proposed KCS content;
-- TAC-only/internal notes when present;
-- `[R#]` claim references;
-- Source References.
-
-It intentionally excludes the XSUP Auditor review UI/callouts.
-
-The Cortex export is explicitly marked:
-
-**MANDATORY VALIDATION — NOT PUBLICATION READY**
-
-Technical validation is required before generated KCS content is copied into Salesforce Knowledge, sent to customers, or treated as authoritative.
-
-## Evidence model
-
-The Auditor distinguishes:
-
-- **TACO / Case Chat derived analysis**
-- **original Jira/Engineering evidence**
-- **original Salesforce case evidence**
-- **maintained product/KCS/documentation sources**
-
-Generated TACO/Case Chat/Auditor content is not treated as authoritative evidence by itself. Material claims should trace to the underlying source when available.
-
-## Smart Reuse
-
-Automatic mode avoids unnecessary repeated AI work while protecting freshness.
-
-Typical behavior:
-
-| Situation | TACO | Audit | Knowledge |
-|---|---|---|---|
-| Nothing material changed | Reuse | Reuse | Reuse |
-| New Jira/SFDC evidence | Keep usable TACO but prevent stale downstream reuse as applicable | Fresh as required | Fresh as required |
-| Product changed | Reuse current TACO when compatible | Fresh | Fresh |
-| Regenerate Audit | Reuse current TACO | **Fresh** | Follows selected workflow |
-| Regenerate Knowledge | Reuse current TACO | Reuse current valid Audit | **Fresh** |
-| Regenerate Audit + Knowledge | Reuse current TACO | **Fresh** | **Fresh** |
-| Regenerate TACO + downstream | **Fresh** | **Fresh** | **Fresh when selected** |
-
-Explicit Regenerate selections do not silently reuse an identical old Case Chat result. For **KCS only**, the retrospective Audit column is **not applicable**.
-
-## Storage
-
-Default: **Browser Downloads**.
-
-Optional: **Choose Folder** using Chrome's File System Access API when available and allowed.
-
-Folder permission is browser-controlled and kept in memory only. Storage failure does not change the technical Audit/Knowledge result. Confirm that standalone HTML files were actually saved and can be opened; batch ZIP export is optional.
-
-## Pilot expectations
-
-This first team release is intended to gather real usage feedback.
-
-Known non-critical refinements may remain around:
-
-- some dashboard/readiness wording;
-- conservative REVIEW/BLOCKER classification;
-- CREATE-vs-UPDATE edge cases;
-- public-vs-TAC-only wording/routing.
-
-**Multi-issue discovery and reviewer topic selection are not available in v1.0** and may be considered for a later release.
-
-For publication decisions, use the **downloaded Knowledge artifact's review/blocker details and the required SME/Cortex validation workflow**, not a dashboard color/status alone.
-
-## Human responsibility
-
-A qualified reviewer remains responsible for:
-
-- confirming the correct XSUP/SFDC and product;
-- **checking that the chosen KCS topic matches the intended issue, especially in multi-issue cases;**
-- validating important technical claims;
-- deciding whether Support-owned fields should change (Audit workflows only);
-- resolving Knowledge REVIEW/BLOCKER items;
-- independently validating KCS technical content before reuse/publication;
-- following the normal publication/editorial process;
-- storing/sharing generated case information only through approved channels.
-
-## Repository layout
-
-```text
-README.md
-DISCLAIMER.md
-SUPPORT.md
-src/
-  xsup-auditor.js
-dist/
-  XSUP_Auditor_Bookmark_Installer.html
-  XSUP_Auditor_JS.txt
-docs/
-  USER_GUIDE.md
-  KCS_ONLY_GUIDE.md
-  FAQ.md
-  PRODUCT_POLICIES.md
-  KNOWLEDGE_QUALITY.md
-  TECHNICAL_GUIDE.md
-  VALIDATION_CHECKLIST.md
-  TROUBLESHOOTING.md
-  SECURITY_AND_USAGE.md
-  kcs-quality-overview.png
-```
-
-## Documentation
-
-### Users
-
-- [KCS-Only User Guide](docs/KCS_ONLY_GUIDE.md) — start here if you only generate KCS.
-- [User Guide](docs/USER_GUIDE.md)
-- [FAQ](docs/FAQ.md)
-- [Product Policies](docs/PRODUCT_POLICIES.md)
-- [Knowledge Quality](docs/KNOWLEDGE_QUALITY.md)
-- [Troubleshooting](docs/TROUBLESHOOTING.md)
-
-### Governance / usage
-
-- [Security & Usage](docs/SECURITY_AND_USAGE.md)
-- [Disclaimer](DISCLAIMER.md)
-- [Support](SUPPORT.md)
-
-### Maintainers
-
-- [Technical Guide](docs/TECHNICAL_GUIDE.md)
-- [Validation Checklist](docs/VALIDATION_CHECKLIST.md)
+**Current releases (30 December 2026):** XSUP Auditor **v2.2.4** · KCS Generator **v2.2.5**. The shared TACopilot adapter is `vnext-2.2.2`. The previous combined v1 tool is retained in the repository only as a legacy reference.

@@ -1,145 +1,29 @@
-# Security & Usage
+# Security & Usage — Standalone v2 Bookmarklets
 
-XSUP Auditor & KCS Generator is an internal, unofficial APAC Cortex TAC workflow tool.
+**Start here:** [Install XSUP Auditor & KCS Generator](../Install_XSUP_Auditor_and_KCS_Generator.html) · [README](../README.md) · [Release Notes](../RELEASE_NOTES.md)
 
-It can process sensitive customer/internal Support information.
+**Internal, unofficial APAC Cortex TAC tools:** Auditor v2.2.4 and KCS Generator v2.2.5. Use them only where existing enterprise policy permits authenticated TACopilot scripts and approved local file storage.
 
----
+## Access and code distribution
 
-# Access model
+The v2 bookmarklets run inside the current authenticated browser session, on the exact `https://taco.paloaltonetworks.com:3009` origin under `/taco`. The installer (`Install_XSUP_Auditor_and_KCS_Generator.html`) includes both JS sources **inline as encoded `javascript:` bookmark URLs**, so it works offline and makes no remote code fetch. Downloaded/installable source is readable; users must trust their approved internal repository and verify source changes before distribution. Do not bypass CSP, DLP, authentication or managed-browser restrictions.
 
-The Snippet runs inside the reviewer's authenticated TACopilot browser session.
+## Confidential data
 
-It is designed to:
+Case inputs may contain Jira, Salesforce, TACO and Engineering evidence, customer identifiers, internal links, attachments and support history. **Full Audit/KCS HTML reports, downloaded ZIPs, Case Chat content and Cortex Brain validation packages must be considered internal and potentially customer-sensitive.** The clean KCS draft is separately sanitized but not guaranteed to remove all identifiers or unsupported claims; manual review is mandatory before broader use.
 
-- use the reviewer's existing permissions
-- use same-origin TACopilot requests
-- avoid embedded credentials/secrets
-- avoid credential extraction
-- avoid security-control bypasses
+## What the tool does not do
 
----
+It does **not** modify Jira, Salesforce or Engineering records; post Review Paste automatically; publish Knowledge; upload generated reports to GitHub; or grant approval/certification. User control and publication responsibility remain external.
 
-# Data handled
+## Storage and source control
 
-Depending on the case, the tool may process:
+Automatic browser download is not a confirmed save. Select only an approved destination; keep restricted reports out of a public repo. Use GitHub for source, generic docs and approved sanitized fixtures — not customer case exports, tokens, cookies, API keys, session captures, TACO dumps, Cortex Brain bundles or logs containing sensitive data. `.gitignore` is only a safeguard and **does not remove already tracked files**. Review `git status` and contents before every commit.
 
-- XSUP/SFDC identifiers
-- Jira Engineering evidence
-- SFDC internal/public/customer comments
-- structured ticket/case fields
-- TACO Analysis
-- Case Chat questions/results
-- generated Audit/Knowledge content
+## SME / Cortex Brain workflow
 
-Treat generated files as internal case artifacts.
+`PASS` and `PASS_WITH_REVIEW` are automated review outcomes, not publication approval. Full HTML and Cortex Brain validation packages may include TAC-only and customer context, while public-body clean copy omits known internal sources. Use approved Cortex Brain/Salesforce/SME channels, verify each material claim and record human publication authorization separately.
 
----
+## Incident reporting
 
-# The tool does not automatically
-
-- modify Jira
-- modify Salesforce
-- post Review Paste Comments
-- publish Knowledge
-- upload reports to GitHub
-- send case data to arbitrary external services
-
----
-
-# Storage
-
-Default:
-
-Browser Downloads.
-
-Optional:
-
-reviewer-selected approved local/synced folder.
-
-The reviewer is responsible for the storage location.
-
----
-
-# Save Session files
-
-Session JSON can contain case/audit information.
-
-Treat it as sensitive.
-
-Do not commit it to GitHub.
-
----
-
-# GitHub
-
-Use GitHub for:
-
-- source
-- generic docs
-- sanitized fixtures/examples when approved
-
-Do not commit real:
-
-- customer case history
-- reports
-- session exports
-- support bundles/logs
-- cookies/tokens
-- API keys/passwords
-
----
-
-# AI output
-
-AI can be wrong.
-
-Quality review and deterministic checks reduce risk but do not replace human validation.
-
----
-
-# Formal approval
-
-Do not claim formal:
-
-- InfoSec approval
-- certification
-- compliance
-- production approval
-
-unless that approval has actually been granted.
-
----
-
-# Corporate controls
-
-Do not use the Auditor to bypass:
-
-- authentication
-- authorization
-- CSP
-- DLP
-- managed-browser restrictions
-- approved software/download controls
-
----
-
-# Bookmark distribution security model
-
-The distributed bookmark is self-contained and intended to execute only while the reviewer is on the approved TACO origin `https://taco.paloaltonetworks.com:3009` at `/taco` or a descendant path under `/taco/` (including Pilot and case pages). Other origins/ports and lookalike paths are rejected.
-
-It does not require:
-
-- hosting JavaScript on the TACopilot backend;
-- loading JavaScript from GitHub at runtime;
-- an external CDN;
-- a local web server;
-- embedded credentials.
-
-The bookmark and DevTools Snippet both rely on the reviewer's existing authenticated TACO/TACopilot browser session and same-origin access. The bookmark is self-contained, so an installed bookmark must be replaced after a release if the embedded source changed.
-
-If a managed-browser policy disables bookmarklets, downloads, local files, clipboard access or other browser behavior, do not bypass that policy. Use only an approved supported method.
-
-# Direct KCS data boundary
-
-Direct Generate KCS does not weaken the evidence/security boundary. It still uses TACO plus original case evidence and the same Knowledge source/quality rules. The difference is only that the retrospective Support-owned field-review prompt is skipped.
+Provide sanitized error codes, stage and version, not confidential case text or credentials. See [Support](../SUPPORT.md) and [Troubleshooting](TROUBLESHOOTING.md).

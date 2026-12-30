@@ -1,23 +1,9 @@
-# Support
+# Support and Reporting
 
-XSUP Auditor & KCS Generator is an internal, unofficial tool for the APAC Cortex TAC XSUP retrospective workflow.
+XSUP Auditor v2.2.4 and KCS Generator v2.2.5 are internal APAC Cortex TAC assistance tools, not formally supported Palo Alto Networks products. For help or defects, contact the designated internal tool maintainer through an approved channel.
 
-It is not an officially supported product and does not have a formal product SLA.
+When reporting a problem, include **sanitized** information: which bookmarklet and `APP_VERSION`, selected mode, XSUP/SFDC mapping without confidential data where possible, expected vs observed result, stage in the five-stage tracker, Case Chat ID, **Processing & Reuse History** reason, browser/download behavior and relevant console error (for example HTTP 422 with the request type and backend detail, not secrets).
 
-For tool questions/problems, contact the internal tool owner/maintainer.
+For KCS, indicate whether the issue occurred in **draft**, independent **quality review**, optional **single repair**, deterministic checking, clean-copy publication gate or HTML/Markdown export. Distinguish model `PASS_WITH_REVIEW` from actual publication authorization. For installer problems, specify whether drag-and-drop, manual bookmark URL or DevTools Snippet failed.
 
-Before reporting a tool defect, capture:
-
-- expected behavior
-- actual behavior
-- Analysis & Reuse Status
-- Execution Pipeline status
-- Knowledge Quality Summary / Validation Items when relevant
-- sanitized console/debug detail when required
-
-Do not place customer-sensitive case data into an unapproved GitHub issue.
-
-## Direct KCS troubleshooting context
-
-When reporting a direct-KCS issue, include whether the input was an XSUP or SFDC case and whether the failure occurred during TACO/evidence collection, draft generation, independent quality review, compact quality retry, deterministic checking or artifact rendering.
-
+Do not post customer case exports, internal Jira/SFDC evidence, Cortex Brain bundles, tokens, headers or personally identifying data to public GitHub issues. If repository CI fails, attach the sanitized test output and command.
